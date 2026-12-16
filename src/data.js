@@ -32,7 +32,7 @@ export const profile = {
   links: {
     github: "https://github.com/Well-arch",
     gitlab: "https://gitlab.com/well-arch1",
-    linkedin: "", // À COMPLÉTER : https://www.linkedin.com/in/...
+    linkedin: "https://www.linkedin.com/in/abel-tiene-14292434b",
     hackthebox: "", // À COMPLÉTER : lien du profil public
   },
 
@@ -202,7 +202,7 @@ export const projects = [
       fr: "Application en ligne pour les propriétaires en Côte d'Ivoire : avis et relances automatiques, quittances, bail signé en ligne et annonces. Les loyers vont directement au bailleur.",
       en: "An online application for landlords in Côte d'Ivoire: automatic notices and reminders, rent receipts, online lease signing and listings. Rent goes straight to the landlord.",
     },
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Flutter", "Docker", "GitLab CI", "Gitleaks", "Semgrep", "Trivy", "Hadolint", "Stripe", "Vitest"],
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Flutter", "Docker", "GitLab CI", "Gitleaks", "Semgrep", "Trivy", "Hadolint", "Stripe", "Vitest", "Playwright"],
     points: {
       fr: [
         "Conception et développement du produit : API Node.js et Express, base PostgreSQL avec Prisma, interface React et application mobile Flutter en préparation.",
@@ -210,8 +210,8 @@ export const projects = [
         "Sécurité applicative : double authentification TOTP, rotation des jetons de session, journal d'audit chaîné par SHA-256 et contrôle du type réel des fichiers déposés.",
         "Bail et états des lieux rédigés selon la loi ivoirienne n° 2019-576, avec signature électronique tracée et empreinte SHA-256 du document.",
         "Recouvrement automatisé des loyers, du rappel au dossier pour l'huissier, et quittances PDF émises dès la confirmation du paiement.",
-        "Abonnements par Wave, Orange Money ou Stripe, avec webhooks authentifiés par HMAC et montant revérifié chez le fournisseur.",
-        "Plus de 820 tests unitaires et d'intégration, près de 90 tests contre un vrai PostgreSQL, et sauvegardes chiffrées avec test de restauration.",
+        "Loyers payés en ligne par Wave, Orange Money, MTN, Moov ou carte via GeniusPay, abonnements par Wave, Orange Money ou Stripe : webhooks authentifiés par HMAC, montant revérifié chez le fournisseur et paiement introuvable signalé à l'équipe.",
+        "Plus de 1 400 tests unitaires et d'intégration, près de 190 contre un vrai PostgreSQL, parcours de bout en bout Playwright avec contrôle d'accessibilité WCAG AA à chaque modification, et sauvegardes chiffrées avec test de restauration.",
       ],
       en: [
         "Product design and development: Node.js and Express API, PostgreSQL with Prisma, a React interface and a Flutter mobile app in preparation.",
@@ -219,8 +219,8 @@ export const projects = [
         "Application security: TOTP two-factor authentication, session token rotation, a SHA-256 chained audit log and checks on the real type of uploaded files.",
         "Leases and inventories drafted under Ivorian law no. 2019-576, with traceable electronic signatures and a SHA-256 document fingerprint.",
         "Automated rent collection, from the first reminder to the bailiff file, and PDF receipts issued as soon as payment is confirmed.",
-        "Subscriptions through Wave, Orange Money or Stripe, with HMAC-authenticated webhooks and amounts rechecked with the provider.",
-        "More than 820 unit and integration tests, nearly 90 tests against a real PostgreSQL database, and encrypted backups with restore testing.",
+        "Rent paid online by Wave, Orange Money, MTN, Moov or card through GeniusPay, subscriptions by Wave, Orange Money or Stripe: HMAC-authenticated webhooks, amounts rechecked with the provider and unmatched payments flagged to the team.",
+        "More than 1,400 unit and integration tests, nearly 190 against a real PostgreSQL database, Playwright end-to-end journeys with a WCAG AA accessibility check on every change, and encrypted backups with restore testing.",
       ],
     },
     images: [
@@ -269,6 +269,39 @@ export const projects = [
     ],
     repo: "",
     demo: "https://bailo.space",
+  },
+  {
+    slug: "moderation-agentique",
+    categories: ["ia"],
+    date: { fr: "Décembre 2026", en: "December 2026" },
+    context: "LangGraph",
+    title: { fr: "Pipeline agentique de modération de chat", en: "Agentic chat moderation pipeline" },
+    summary: {
+      fr: "Pipeline LangGraph qui modère le chat d'une plateforme de streaming simulée avec un LLM local : 92,5 % de décisions exactes contre 60 % pour le LLM seul, et tout bannissement validé par un humain.",
+      en: "A LangGraph pipeline that moderates the chat of a simulated streaming platform with a local LLM: 92.5% correct decisions versus 60% for the LLM alone, with every ban approved by a human.",
+    },
+    stack: ["Python", "LangGraph", "Ollama", "Llama 3.1 8B", "Pydantic", "Guardrails AI", "pandas", "scikit-learn", "Jupyter"],
+    points: {
+      fr: [
+        "Principe « le LLM comprend, le code décide » : le modèle qualifie le message, un barème déterministe fixe la sanction (No Action, Warning, Timeout ou Ban).",
+        "Collecte déterministe des règles et de l'historique de l'auteur, outils en lecture seule : même manipulé, le modèle ne peut ni sanctionner un tiers ni bannir.",
+        "Tout bannissement passe par un modérateur humain (interrupt LangGraph), avec liste de modérateurs autorisés vérifiée deux fois ; 7 tests sur 7.",
+        "Défenses contre l'injection de prompt et le jailbreak : normalisation, neutralisation des ordres adressés au bot, sortie structurée contrainte, Guardrails et détection de fuite du prompt ; 22 scénarios d'attaque sur 22 maîtrisés.",
+        "Six versions mesurées sur les 40 messages du benchmark, dont une régression analysée : 100 % de sort du message exact, 0 ban proposé à tort et 0 menace manquée.",
+        "Journal d'audit JSONL de chaque décision ; modèle, prompts, barème et sécurité réglables dans un fichier YAML.",
+      ],
+      en: [
+        "\"The LLM understands, the code decides\": the model qualifies the message and a deterministic scale sets the sanction (No Action, Warning, Timeout or Ban).",
+        "Deterministic collection of rules and the author's history, read-only tools: even if manipulated, the model can neither sanction someone else nor ban.",
+        "Every ban goes to a human moderator (LangGraph interrupt), with an allow-list of moderators checked twice; 7 out of 7 tests.",
+        "Defenses against prompt injection and jailbreaks: normalization, neutralizing orders addressed to the bot, constrained structured output, Guardrails and prompt-leak detection; 22 out of 22 attack scenarios handled.",
+        "Six versions measured on the 40 benchmark messages, including an analyzed regression: 100% correct message outcome, 0 wrongful ban proposals and 0 missed threats.",
+        "JSONL audit log of every decision; model, prompts, sanction scale and security settings tunable in a YAML file.",
+      ],
+    },
+    images: [],
+    repo: "https://github.com/well-arch/Pipeline-agentique",
+    demo: "",
   },
   {
     slug: "ia-corp",
